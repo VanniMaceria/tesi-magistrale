@@ -82,11 +82,11 @@ def get_p_from_id(partition_id):
 
 fds = None  # Cache FederatedDataset
 # Per MNIST
-#pytorch_transforms = Compose([ToTensor(), Normalize((0.1307,), (0.3081,))])
+pytorch_transforms = Compose([ToTensor(), Normalize((0.1307,), (0.3081,))])
 # Per Fashion-MNIST
 #pytorch_transforms = Compose([ToTensor(), Normalize((0.2860,), (0.3530,))])
 # Per FEMNIST
-pytorch_transforms = Compose([ToTensor(), Normalize((0.5,), (0.5,))])
+#pytorch_transforms = Compose([ToTensor(), Normalize((0.5,), (0.5,))])
 
 def set_all_seeds(seed):
     """Set all random seeds to make results reproducible."""
@@ -106,34 +106,35 @@ def apply_transforms(batch):
     return batch
 
 def load_data(partition_id: int, num_partitions: int, batch_size: int, seed: int = 42):
-    """Load partition flwrlabs/femnist data for clients."""
+    """Load partition data for clients."""
     global fds
     if fds is None:
-        partitioner = IidPartitioner(num_partitions=num_partitions)
+        #partitioner = IidPartitioner(num_partitions=num_partitions)
         #natural_id_partitioner = NaturalIdPartitioner(partition_by="writer_id")
-        #dirichlet_partitioner = DirichletPartitioner(num_partitions=num_partitions, alpha=0.1, partition_by="label")
+        dirichlet_partitioner = DirichletPartitioner(num_partitions=num_partitions, alpha=0.1, partition_by="label")
         fds = FederatedDataset(
-            dataset="flwrlabs/femnist",
-            partitioners={"train": partitioner},
+            dataset="ylecun/mnist",
+            partitioners={"train": dirichlet_partitioner},
         )
     partition = fds.load_partition(partition_id)
-    #partition = partition.rename_column("image", "img")  # per MNIST e Fashion-MNIST
-    partition = partition.rename_columns({"image": "img", "character": "label"}) # per FEMNIST
+    partition = partition.rename_column("image", "img")  # per MNIST e Fashion-MNIST
+    #partition = partition.rename_columns({"image": "img", "character": "label"}) # per FEMNIST
     partition_train_test = partition.train_test_split(test_size=0.2, seed=seed)
     partition_train_test = partition_train_test.with_transform(apply_transforms)
     trainloader = DataLoader(partition_train_test["train"], batch_size=batch_size, shuffle=True)
     testloader = DataLoader(partition_train_test["test"], batch_size=batch_size)
     return trainloader, testloader
 
-"""
+
 def load_centralized_dataset():
-    """"""Load the entire test set as a centralized dataset for evaluation on the server""""""
-    test_dataset = load_dataset("flwrlabs/femnist", split="test")
+    """Load the entire test set as a centralized dataset for evaluation on the server"""
+    test_dataset = load_dataset("ylecun/mnist", split="test")
     test_dataset = test_dataset.rename_column("image", "img")
     dataset = test_dataset.with_format("torch").with_transform(apply_transforms)
     return DataLoader(dataset, batch_size=128)
-"""
+
 # Per FEMNIST
+"""
 def load_centralized_dataset():
     full_dataset = load_dataset("flwrlabs/femnist", split="train")
     split_dataset = full_dataset.train_test_split(test_size=0.2, seed=42)
@@ -141,13 +142,14 @@ def load_centralized_dataset():
     test_dataset = test_dataset.rename_columns({"image": "img", "character": "label"})
     dataset = test_dataset.with_format("torch").with_transform(apply_transforms)
     return DataLoader(dataset, batch_size=128)
+"""
 
 def train(net, trainloader, epochs, lr, device, p_fixed=1.0):
     """Train the model on the training set with Ordered Dropout profile."""
     net.to(device)
     criterion = torch.nn.CrossEntropyLoss().to(device)
-    #optimizer = torch.optim.SGD(net.parameters(), lr=lr)   #momentum=0.9 se batch-size è 32
-    optimizer = torch.optim.SGD(net.parameters(), lr=lr, momentum=0.9, weight_decay=1e-4) # per FEMNIST
+    optimizer = torch.optim.SGD(net.parameters(), lr=lr)   #momentum=0.9 se batch-size è 32
+    #optimizer = torch.optim.SGD(net.parameters(), lr=lr, momentum=0.9, weight_decay=1e-4) # per FEMNIST
     num_examples = len(trainloader.dataset)
     net.train()
     running_loss = 0.0

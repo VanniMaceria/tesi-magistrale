@@ -1,0 +1,89 @@
+Cartella CSV:    /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/FASHION_MNIST-iid
+Cartella output: /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/risultati_test_FASHION_MNIST-iid
+alpha = 0.05
+
+==================== ACCURACY ====================
+
+  Statistiche descrittive (valori originali):
+        technique  n   mean       sd median    min    max
+1        baseline 20 0.8327 0.008302 0.8342 0.8147 0.8452
+2    distillation 20 0.8151 0.007830 0.8143 0.8020 0.8323
+3 ordered_dropout 20 0.7749 0.009728 0.7764 0.7573 0.7902
+4    quantization 20 0.8349 0.006922 0.8337 0.8147 0.8478
+
+  Test omnibus:
+    Friedman aligned ranks   statistica = 48.9562 | p-value = 1.33e-10
+    Quade                    statistica = 38.2770 | p-value = 1.11e-13
+
+  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA     0.000576        5.72e-10     5.05e-01
+distillation    5.76e-04           NA        6.87e-03     1.19e-04
+ordered_dropout 5.72e-10     0.006872              NA     1.19e-11
+quantization    5.05e-01     0.000119        1.19e-11           NA
+
+  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA       0.0354        1.98e-04     5.15e-01
+distillation    0.035409           NA        1.18e-01     1.76e-02
+ordered_dropout 0.000198       0.1184              NA     2.08e-05
+quantization    0.514962       0.0176        2.08e-05           NA
+
+==================== LOSS ====================
+
+  Statistiche descrittive (valori originali):
+        technique  n   mean      sd median    min    max
+1        baseline 20 0.4429 0.01182 0.4423 0.4236 0.4687
+2    distillation 20 0.4923 0.01262 0.4934 0.4646 0.5124
+3 ordered_dropout 20 0.6094 0.02236 0.6058 0.5776 0.6538
+4    quantization 20 0.4417 0.01305 0.4364 0.4256 0.4773
+
+  Test omnibus:
+    Friedman aligned ranks   statistica = 51.3586 | p-value = 4.1e-11
+    Quade                    statistica = 43.6911 | p-value = 8.66e-15
+
+  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA     8.88e-05        9.36e-11     7.44e-01
+distillation    8.88e-05           NA        1.30e-02     6.53e-05
+ordered_dropout 9.36e-11     1.30e-02              NA     1.94e-11
+quantization    7.44e-01     6.53e-05        1.94e-11           NA
+
+  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA       0.0166        1.00e-04     6.40e-01
+distillation      0.0166           NA        1.59e-01     1.26e-02
+ordered_dropout   0.0001       0.1592              NA     2.34e-05
+quantization      0.6402       0.0126        2.34e-05           NA
+
+==================== FLOPS ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+         563280          184160          245320          563280 
+
+==================== BANDA ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+       0.338940        0.086029        0.138910        0.084736 
+
+==================== ENERGIA ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+       0.098059        0.030820        0.042271        0.085349 
+
+==================== RIEPILOGO OMNIBUS ====================
+   metric                   test n_blocks n_algorithms statistic   p_value
+ accuracy Friedman aligned ranks       20            4     48.96 1.333e-10
+ accuracy                  Quade       20            4     38.28 1.106e-13
+     loss Friedman aligned ranks       20            4     51.36 4.103e-11
+     loss                  Quade       20            4     43.69 8.660e-15
+ significant
+        TRUE
+        TRUE
+        TRUE
+        TRUE
+
+File scritti in: /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/risultati_test_FASHION_MNIST-iid 

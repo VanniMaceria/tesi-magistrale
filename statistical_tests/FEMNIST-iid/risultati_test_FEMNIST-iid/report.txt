@@ -1,0 +1,87 @@
+Cartella CSV:    /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/FEMNIST-iid
+Cartella output: /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/risultati_test_FEMNIST-iid
+alpha = 0.05
+
+==================== ACCURACY ====================
+
+  Statistiche descrittive (valori originali):
+        technique  n    mean       sd  median     min     max
+1        baseline 20 0.79350 0.004054 0.79343 0.78348 0.80109
+2    distillation 20 0.72456 0.009071 0.72435 0.70573 0.74511
+3 ordered_dropout 20 0.65449 0.051541 0.68408 0.53166 0.69156
+4    quantization 20 0.04979 0.001365 0.04944 0.04734 0.05474
+
+  Test omnibus:
+    Friedman aligned ranks   statistica = 56.9611 | p-value = 2.62e-12
+    Quade                    statistica = 63.0000 | p-value = <2e-16
+
+  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA     1.30e-02        1.57e-07     1.33e-15
+distillation    1.30e-02           NA        1.30e-02     1.57e-07
+ordered_dropout 1.57e-07     1.30e-02              NA     1.30e-02
+quantization    1.33e-15     1.57e-07        1.30e-02           NA
+
+  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout quantization
+baseline              NA      0.15919         0.00136     8.68e-07
+distillation    1.59e-01           NA         0.15919     1.36e-03
+ordered_dropout 1.36e-03      0.15919              NA     1.59e-01
+quantization    8.68e-07      0.00136         0.15919           NA
+
+==================== LOSS ====================
+  [ATTENZIONE] 'quantization' esclusa: 19 NaN su 20 ripetizioni
+
+  Statistiche descrittive (valori originali):
+        technique  n   mean      sd median    min    max
+1        baseline 20 0.6080 0.00533 0.6083 0.5981 0.6183
+2    distillation 20 0.9038 0.03277 0.9017 0.8408 0.9730
+3 ordered_dropout 20 1.1532 0.11352 1.0911 1.0398 1.3991
+
+  Test omnibus:
+    Friedman aligned ranks   statistica = 35.9080 | p-value = 1.59e-08
+    Quade                    statistica = 63.0000 | p-value = 8.59e-13
+
+  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout
+baseline              NA     0.000293        1.32e-12
+distillation    2.93e-04           NA        2.93e-04
+ordered_dropout 1.32e-12     0.000293              NA
+
+  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
+                baseline distillation ordered_dropout
+baseline              NA      0.00557        8.89e-08
+distillation    5.57e-03           NA        5.57e-03
+ordered_dropout 8.89e-08      0.00557              NA
+
+==================== FLOPS ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+         572020          188320          250340          572020 
+
+==================== BANDA ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+       0.372670        0.102290        0.158470        0.093166 
+
+==================== ENERGIA ====================
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+        1.13650         0.29953         0.49715         1.12250 
+
+==================== RIEPILOGO OMNIBUS ====================
+   metric                   test n_blocks n_algorithms statistic   p_value
+ accuracy Friedman aligned ranks       20            4     56.96 2.619e-12
+ accuracy                  Quade       20            4     63.00 0.000e+00
+     loss Friedman aligned ranks       20            3     35.91 1.595e-08
+     loss                  Quade       20            3     63.00 8.586e-13
+ significant
+        TRUE
+        TRUE
+        TRUE
+        TRUE
+
+File scritti in: /mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/statistical_tests/risultati_test_FEMNIST-iid 

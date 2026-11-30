@@ -1,0 +1,11 @@
+"metric","test","n_blocks","n_algorithms","statistic","p_value","significant"
+"accuracy","Friedman aligned ranks",20,4,40.6320688033734,7.82622089356977e-09,TRUE
+"accuracy","Quade",20,4,22.5226230906294,9.5970675850765e-10,TRUE
+"loss","Friedman aligned ranks",20,4,52.2809931239725,2.60926835693454e-11,TRUE
+"loss","Quade",20,4,42.939162634317,1.21014309684142e-14,TRUE
+"flops","Friedman aligned ranks",20,4,52.4781341107872,2.36863861857728e-11,TRUE
+"flops","Quade",20,4,42.5810276679842,1.4210854715202e-14,TRUE
+"banda","Friedman aligned ranks",20,4,54.7558309037901,7.74114106150137e-12,TRUE
+"banda","Quade",20,4,63,0,TRUE
+"energia","Friedman aligned ranks",20,4,56.757715501951,2.8949065367101e-12,TRUE
+"energia","Quade",20,4,63,0,TRUE

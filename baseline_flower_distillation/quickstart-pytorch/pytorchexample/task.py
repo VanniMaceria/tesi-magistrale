@@ -100,25 +100,25 @@ def _init_femnist_splits(num_partitions: int = None):
         _femnist_server_pool = split_dataset["test"]
         
         if num_partitions is not None:
-            partitioner = IidPartitioner(num_partitions=num_partitions)
-            #natural_id_partitioner = NaturalIdPartitioner(partition_by="writer_id")  # per FEMNIST
+            #partitioner = IidPartitioner(num_partitions=num_partitions)
+            natural_id_partitioner = NaturalIdPartitioner(partition_by="writer_id")  # per FEMNIST
             #dirichlet_partitioner = DirichletPartitioner(num_partitions=num_partitions, alpha=0.1, partition_by="label")
             
             # Assegna SOLO l'80% ai client per evitare qualsiasi Data Leakage col Server
-            partitioner.dataset = split_dataset["train"]
-            _femnist_partitioner = partitioner
+            natural_id_partitioner.dataset = split_dataset["train"]
+            _femnist_partitioner = natural_id_partitioner
 
     elif num_partitions is not None and _femnist_partitioner is None:
         full_dataset = load_dataset("flwrlabs/femnist", split="train")
         full_dataset = full_dataset.rename_columns({"image": "img", "character": "label"})
         split_dataset = full_dataset.train_test_split(test_size=0.2, seed=42)
         
-        partitioner = IidPartitioner(num_partitions=num_partitions)
-        #natural_id_partitioner = NaturalIdPartitioner(partition_by="writer_id")  # per FEMNIST
+        #partitioner = IidPartitioner(num_partitions=num_partitions)
+        natural_id_partitioner = NaturalIdPartitioner(partition_by="writer_id")  # per FEMNIST
         #dirichlet_partitioner = DirichletPartitioner(num_partitions=num_partitions, alpha=0.1, partition_by="label")
         
-        partitioner.dataset = split_dataset["train"]
-        _femnist_partitioner = partitioner
+        natural_id_partitioner.dataset = split_dataset["train"]
+        _femnist_partitioner = natural_id_partitioner
 
 
 def load_data(partition_id: int, num_partitions: int, batch_size: int, seed: int = 42):   # seed va a 42 se non lo specifico da shell

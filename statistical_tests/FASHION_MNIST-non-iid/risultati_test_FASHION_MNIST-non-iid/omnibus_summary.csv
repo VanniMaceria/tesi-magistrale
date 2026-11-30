@@ -1,0 +1,5 @@
+"metric","test","n_blocks","n_algorithms","statistic","p_value","significant"
+"accuracy","Friedman aligned ranks",20,4,35.0525644658544,1.18749223010362e-07,TRUE
+"accuracy","Quade",20,4,18.8192057481309,1.32098447735984e-08,TRUE
+"loss","Friedman aligned ranks",20,4,52.9188670528448,1.90785165443685e-11,TRUE
+"loss","Quade",20,4,47.8161544870853,1.4432899320127e-15,TRUE
