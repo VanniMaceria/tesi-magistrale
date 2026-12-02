@@ -4,7 +4,7 @@ import seaborn as sns
 import os
 
 # --- CONFIGURAZIONE ---
-ROOT_PATH = r"/mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/simulation_results/MNIST/iid"
+ROOT_PATH = r"/mnt/c/Users/andrea/Desktop/dottorato/progetti/tesi-magistrale/simulation_results/MNIST/non-iid"
 TECNICHE = ["baseline", "distillation", "ordered_dropout", "quantization"]
 OUTPUT_ROOT = os.path.join(ROOT_PATH, "plots", "box_plots")
 

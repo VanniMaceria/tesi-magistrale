@@ -24,7 +24,7 @@ class Net(nn.Module):
         # 16*4*4 è la dimensione piatta post-convoluzioni per MNIST
         self.fc1 = nn.Linear(16 * 4 * 4, 120)
         self.fc2 = nn.Linear(120, 84)
-        self.fc3 = nn.Linear(84, 62)
+        self.fc3 = nn.Linear(84, 10)
 
     def forward(self, x, p=1.0):
         """
@@ -200,7 +200,7 @@ def get_model_iot_metrics(p=1.0):
     p_conv2 = (c1_out * 5 * 5 + 1) * c2_out
     p_fc1 = (c2_out * 16 + 1) * f1_out
     p_fc2 = (f1_out + 1) * f2_out
-    p_fc3 = (f2_out + 1) * 62  # cambia numero classi in base al dataset
+    p_fc3 = (f2_out + 1) * 10  # cambia numero classi in base al dataset
     total_params = p_conv1 + p_conv2 + p_fc1 + p_fc2 + p_fc3
 
     # --- FLOPs ---
@@ -217,7 +217,7 @@ def get_model_iot_metrics(p=1.0):
     # FC1: Input 16 (mappa 4x4) * c2_out canali
     macs_fc1 = (c2_out * 16) * f1_out
     macs_fc2 = f1_out * f2_out
-    macs_fc3 = f2_out * 62 # cambia numero classi in base al dataset
+    macs_fc3 = f2_out * 10 # cambia numero classi in base al dataset
 
     total_macs = macs_conv1 + macs_conv2 + macs_fc1 + macs_fc2 + macs_fc3
     total_flops = total_macs * 2

@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 
-DEFAULT_BASE = Path(__file__).resolve().parent.parent / "simulation_results" / "FEMNIST" / "non-iid"
+DEFAULT_BASE = Path(__file__).resolve().parent.parent / "simulation_results" / "MNIST" / "non-iid"
 
 # nome della colonna nei CSV di output -> cartella con il server_aggregate.csv
 TECHNIQUES = {

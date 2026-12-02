@@ -8,26 +8,26 @@ alpha = 0.05
         technique  n   mean       sd median    min    max
 1        baseline 20 0.9901 0.001137 0.9901 0.9886 0.9921
 2    distillation 20 0.9877 0.002112 0.9880 0.9837 0.9914
-3 ordered_dropout 20 0.9843 0.003387 0.9846 0.9750 0.9891
+3 ordered_dropout 20 0.9848 0.002607 0.9846 0.9796 0.9891
 4    quantization 20 0.9903 0.001445 0.9906 0.9863 0.9924
 
   Test omnibus:
-    Friedman aligned ranks   statistica = 40.6321 | p-value = 7.83e-09
-    Quade                    statistica = 22.5226 | p-value = 9.6e-10
+    Friedman aligned ranks   statistica = 41.0884 | p-value = 6.26e-09
+    Quade                    statistica = 21.6837 | p-value = 1.7e-09
 
   Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
                 baseline distillation ordered_dropout quantization
-baseline              NA      0.00239        7.24e-09     8.06e-01
-distillation    2.39e-03           NA        8.53e-03     2.39e-03
-ordered_dropout 7.24e-09      0.00853              NA     3.14e-09
-quantization    8.06e-01      0.00239        3.14e-09           NA
+baseline              NA     0.001200        7.55e-09     7.23e-01
+distillation    1.20e-03           NA        1.30e-02     9.82e-04
+ordered_dropout 7.55e-09     0.012991              NA     1.63e-09
+quantization    7.23e-01     0.000982        1.63e-09           NA
 
   Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
                 baseline distillation ordered_dropout quantization
-baseline              NA       0.1350        0.000962     0.531257
-distillation    0.135046           NA        0.135046     0.049748
-ordered_dropout 0.000962       0.1350              NA     0.000144
-quantization    0.531257       0.0497        0.000144           NA
+baseline              NA       0.1301        0.000994     0.553384
+distillation    0.130112           NA        0.130112     0.058256
+ordered_dropout 0.000994       0.1301              NA     0.000173
+quantization    0.553384       0.0583        0.000173           NA
 
 ==================== LOSS ====================
 
@@ -35,19 +35,19 @@ quantization    0.531257       0.0497        0.000144           NA
         technique  n    mean       sd  median     min     max
 1        baseline 20 0.02729 0.001928 0.02688 0.02470 0.03346
 2    distillation 20 0.03838 0.002291 0.03868 0.03289 0.04404
-3 ordered_dropout 20 0.05992 0.006681 0.05796 0.05215 0.07571
+3 ordered_dropout 20 0.05943 0.005978 0.05796 0.05215 0.07160
 4    quantization 20 0.02873 0.002194 0.02827 0.02466 0.03291
 
   Test omnibus:
-    Friedman aligned ranks   statistica = 52.2810 | p-value = 2.61e-11
+    Friedman aligned ranks   statistica = 52.0908 | p-value = 2.86e-11
     Quade                    statistica = 42.9392 | p-value = 1.21e-14
 
   Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
                 baseline distillation ordered_dropout quantization
-baseline              NA     0.000022        3.30e-12     4.10e-01
-distillation     2.2e-05           NA        1.27e-02     2.52e-04
-ordered_dropout  3.3e-12     0.012726              NA     5.01e-10
-quantization     4.1e-01     0.000252        5.01e-10           NA
+baseline              NA     0.000022        3.47e-12     4.22e-01
+distillation    2.20e-05           NA        1.30e-02     2.32e-04
+ordered_dropout 3.47e-12     0.012991              NA     4.58e-10
+quantization    4.22e-01     0.000232        4.58e-10           NA
 
   Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
                 baseline distillation ordered_dropout quantization
@@ -57,105 +57,30 @@ ordered_dropout 3.78e-05       0.1592              NA     6.44e-05
 quantization    7.89e-01       0.0172        6.44e-05           NA
 
 ==================== FLOPS ====================
-
-  Statistiche descrittive (valori originali):
-        technique  n   mean   sd median    min    max
-1        baseline 20 563280    0 563280 563280 563280
-2    distillation 20 184160    0 184160 184160 184160
-3 ordered_dropout 20 246575 2230 245320 245320 250340
-4    quantization 20 563280    0 563280 563280 563280
-
-  Test omnibus:
-    Friedman aligned ranks   statistica = 52.4781 | p-value = 2.37e-11
-    Quade                    statistica = 42.5810 | p-value = 1.42e-14
-
-  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA      6.1e-11        0.000134     1.00e+00
-distillation    6.10e-11           NA        0.012991     6.10e-11
-ordered_dropout 1.34e-04      1.3e-02              NA     1.34e-04
-quantization    1.00e+00      6.1e-11        0.000134           NA
-
-  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA     7.04e-05          0.0256     1.00e+00
-distillation    7.04e-05           NA          0.1592     7.04e-05
-ordered_dropout 2.56e-02     1.59e-01              NA     2.56e-02
-quantization    1.00e+00     7.04e-05          0.0256           NA
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+         563280          184160          245320          563280 
 
 ==================== BANDA ====================
-
-  Statistiche descrittive (valori originali):
-        technique  n    mean      sd  median     min     max
-1        baseline 20 0.33894 0.00000 0.33894 0.33894 0.33894
-2    distillation 20 0.08603 0.00000 0.08603 0.08603 0.08603
-3 ordered_dropout 20 0.14380 0.00869 0.13891 0.13891 0.15847
-4    quantization 20 0.08474 0.00000 0.08474 0.08474 0.08474
-
-  Test omnibus:
-    Friedman aligned ranks   statistica = 54.7558 | p-value = 7.74e-12
-    Quade                    statistica = 63.0000 | p-value = <2e-16
-
-  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA     7.87e-09        1.30e-02     1.16e-13
-distillation    7.87e-09           NA        1.23e-03     8.89e-02
-ordered_dropout 1.30e-02     1.23e-03              NA     2.43e-06
-quantization    1.16e-13     8.89e-02        2.43e-06           NA
-
-  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA      0.00136         0.15919     8.68e-07
-distillation    1.36e-03           NA         0.15919     1.59e-01
-ordered_dropout 1.59e-01      0.15919              NA     1.36e-03
-quantization    8.68e-07      0.15919         0.00136           NA
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+       0.338940        0.086029        0.138910        0.084736 
 
 ==================== ENERGIA ====================
-
-  Statistiche descrittive (valori originali):
-        technique  n    mean        sd  median     min     max
-1        baseline 20 0.09805 0.0000000 0.09805 0.09805 0.09805
-2    distillation 20 0.03082 0.0000000 0.03082 0.03082 0.03082
-3 ordered_dropout 20 0.03650 0.0007246 0.03609 0.03609 0.03772
-4    quantization 20 0.08534 0.0000000 0.08534 0.08534 0.08534
-
-  Test omnibus:
-    Friedman aligned ranks   statistica = 56.7577 | p-value = 2.89e-12
-    Quade                    statistica = 63.0000 | p-value = <2e-16
-
-  Post-hoc dopo Friedman aligned ranks (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA     1.33e-15        1.57e-07     1.30e-02
-distillation    1.33e-15           NA        1.30e-02     1.57e-07
-ordered_dropout 1.57e-07     1.30e-02              NA     1.30e-02
-quantization    1.30e-02     1.57e-07        1.30e-02           NA
-
-  Post-hoc dopo Quade (correzione Bergmann & Hommel), p-value corretti:
-                baseline distillation ordered_dropout quantization
-baseline              NA     8.68e-07         0.00136      0.15919
-distillation    8.68e-07           NA         0.15919      0.00136
-ordered_dropout 1.36e-03     1.59e-01              NA      0.15919
-quantization    1.59e-01     1.36e-03         0.15919           NA
+  Metrica deterministica (nessuna variabilità tra ripetizioni): test non applicabile.
+  Valori costanti per tecnica:
+       baseline    distillation ordered_dropout    quantization 
+       0.098053        0.030818        0.036092        0.085342 
 
 ==================== RIEPILOGO OMNIBUS ====================
    metric                   test n_blocks n_algorithms statistic   p_value
- accuracy Friedman aligned ranks       20            4     40.63 7.826e-09
- accuracy                  Quade       20            4     22.52 9.597e-10
-     loss Friedman aligned ranks       20            4     52.28 2.609e-11
+ accuracy Friedman aligned ranks       20            4     41.09 6.263e-09
+ accuracy                  Quade       20            4     21.68 1.703e-09
+     loss Friedman aligned ranks       20            4     52.09 2.865e-11
      loss                  Quade       20            4     42.94 1.210e-14
-    flops Friedman aligned ranks       20            4     52.48 2.369e-11
-    flops                  Quade       20            4     42.58 1.421e-14
-    banda Friedman aligned ranks       20            4     54.76 7.741e-12
-    banda                  Quade       20            4     63.00 0.000e+00
-  energia Friedman aligned ranks       20            4     56.76 2.895e-12
-  energia                  Quade       20            4     63.00 0.000e+00
  significant
-        TRUE
-        TRUE
-        TRUE
-        TRUE
-        TRUE
-        TRUE
         TRUE
         TRUE
         TRUE
